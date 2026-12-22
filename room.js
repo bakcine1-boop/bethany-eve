@@ -123,11 +123,11 @@ export class RoomCore{
     if(D){need=true;if(now>=this.at+D)return this.go(NEXT[this.phase])}
     if(!need)this.stop()}
   /* ---- 열린 시간의 담 ---- */
-  raise(){const now=this.now();if(this.wall||this.phase!=='lobby'||now<this.hold)return;const n=this.fell;this.wall={n,r:n%2?2:1,done:[],order:order()};this.credit=0;this.save();this.toStage({t:'wall',n,r:this.wall.r,done:[]});this.pokeRemote()}
+  raise(){const now=this.now();if(this.wall||this.phase!=='lobby'||now<this.hold||(this.closeAt&&this.closeAt-now<25000))return;const n=this.fell;this.wall={n,r:n%2?2:1,done:[],order:order()};this.credit=0;this.save();this.toStage({t:'wall',n,r:this.wall.r,done:[]});this.pokeRemote()}
   // 깨지는 빠르기를 보고, 담 하나가 정한 시간쯤에 무너지도록 스스로 맞춘다
   open_(now){const dt=Math.min(3,Math.max(.1,(now-(this._rt||now-200))/1000));this._rt=now;this.rate+=(this.inst/dt-this.rate)*Math.min(1,dt/60);this.inst=0;const w=this.wall;
     if(!w){this.credit=0;if(now-this.lastH<3000)this.raise();return}
-    const lim=Math.floor(N*DOWN),need=Math.max(4,Math.min(60,this.rate*(this.opt.wallT||WALLT)/lim));this.credit=Math.min(this.credit,need*4);
+    const lim=Math.floor(N*DOWN),need=Math.max(1.6,Math.min(60,this.rate*(this.opt.wallT||WALLT)/lim));this.credit=Math.min(this.credit,need*4);
     const out=[],pop=()=>{let b=null;for(const q of this.players.values())if(!q.off&&q._pop>=5&&(!b||q._pop>b._pop))b=q;if(!b)return '';b._pop=Math.max(0,b._pop-7);this.lastPop=now;return this.who(b)};
     if(this.credit>=need&&now-this.lastW>260){this.lastW=now;this.credit-=need;const i=w.order[w.done.length];w.done.push(i);out.push([i,pop()])}
     else if(now-this.lastPop>420){const nm=pop();if(nm)out.push([-1,nm])}
