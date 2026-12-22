@@ -32,6 +32,8 @@ export class RoomCore{
   remoteState(){return {t:'rs',p:this.phase,left:this.left(),...this.counts(),online:this.online(),tot:this.total,gifts:this.gifts,winners:this.winners.map(w=>({k:w.k,no:w.no,name:w.name,void:!!w.void,wait:!!(this.pending&&this.pending.k===w.k)})),set:this.set,busy:Math.max(0,this.busyUntil-this.now()),room:this.opt.room,bots:this.bots,stages:this.h.sockets('stage').length,pool:this.pool().length,top:this.top(5),list:[...this.players.values()].slice(-60).reverse().map(p=>[p.no,p.name,p.fam||[],p.off?1:0])}}
   top(n){return [...this.players.values()].filter(p=>!p.off&&p.b).sort((a,b)=>b.b-a.b).slice(0,n).map(p=>[p.no,p.name,p.b])}
   pokeRemote(){if(this._pr)return;this._pr=setTimeout(()=>{this._pr=null;this.toRemote(this.remoteState())},180)}
+  // 모인 집 수: 한꺼번에 몰려 들어와도 1.2초에 한 번만, 마지막 숫자는 꼭 보낸다
+  pokePhones(){if(this._pn)return;this._pn=setTimeout(()=>{this._pn=null;if(this.phase==='lobby')this.toPhones({t:'n',...this.counts()})},1200)}
   /* ---- 접속 ---- */
   open(ws,role,tk){this.h.attach(ws,{role,no:0});if(role==='stage')this.h.send(ws,JSON.stringify(this.full()));else if(role==='remote')this.h.send(ws,JSON.stringify(this.remoteState()));
     else{const no=tk&&this.byTok.get(tk);const p=no&&this.players.get(no);if(p&&!p.off)this.bind(ws,p,true);else this.h.send(ws,JSON.stringify({t:'hi',gen:this.gen,p:this.phase,...this.counts()}))}
@@ -44,14 +46,14 @@ export class RoomCore{
   phone(ws,a,m){const t=m.t;
     if(t==='j'){const name=cleanName(m.name);if(!name)return this.h.send(ws,'{"t":"er","c":"name"}');const fam=(Array.isArray(m.fam)?m.fam:[]).map(x=>cleanName(x)).filter(Boolean).slice(0,7);
       let p=a.no&&this.players.get(a.no);
-      if(p){p.name=name;p.fam=fam;if(p.off){p.off=0;this.toStage({t:'join',no:p.no,name,fam:fam.length,...this.counts()})}else this.toStage({t:'ren',no:p.no,name,fam:fam.length,...this.counts()})}
+      if(p){p.name=name;p.fam=fam;if(p.off){p.off=0;this.toStage({t:'join',no:p.no,name,fam:fam.length,...this.counts()})}else this.toStage({t:'ren',no:p.no,name,fam:fam.length,...this.counts()});this.pokePhones()}
       else{if(this.players.size>=MAXP)return this.h.send(ws,'{"t":"er","c":"full"}');p=this.add(name,fam)}
       p.lang=m.lang==='en'?'en':'ko';this.h.put('p:'+String(p.no).padStart(4,'0'),p);this.bind(ws,p,false);this.pokeRemote();this.h.touch();return}
     const p=a.no&&this.players.get(a.no);if(!p||p.off)return;
     if(t==='h'){const r=ROUND[this.phase];if(!r||!this.wall||this.now()<this.at+LEAD-400)return;let n=Math.floor(+m.n||0);if(n<=0)return;const now=this.now();const dt=Math.min(3,(now-(p._h||now-900))/1000);p._h=now;n=Math.min(n,Math.ceil(dt*14)+4);p.b=(p.b||0)+n;p._c=(p._c||0)+n;p._r=this.phase;this.total+=n;this.wall.hits+=n;return}
     if(t==='p'){if(this.phase!=='push')return;m.on?this.pushing.add(p.no):this.pushing.delete(p.no);return}
     if(t==='g'){const now=this.now();if(!ROUND[this.phase]||now<(p._g||0)+2500)return;p._g=now;const c=[...this.conn.keys()].filter(n=>n!==p.no&&this.players.get(n)&&!this.players.get(n).off);const pick=c.length?c.sort((x,y)=>((this.players.get(x)._got||0)-(this.players.get(y)._got||0))||(rnd(3)-1))[0]:0;const bs=pick?null:[...this.players.values()].filter(q=>q.bot);const to=pick?this.players.get(pick):(bs&&bs.length?bs[rnd(bs.length)]:null);if(!to)return;to._got=now;this.gifts++;if(pick)this.toNo(pick,{t:'g',from:p.name});this.toNo(p.no,{t:'gs',to:to.name});this.toStage({t:'gift',a:p.no,b:to.no,n:this.gifts});return}}
-  add(name,fam,bot){const no=this.nextNo++;const p={no,name,fam:fam||[],b:0,tk:tok()};if(bot)p.bot=1;this.players.set(no,p);this.byTok.set(p.tk,no);this.toStage({t:'join',no,name,fam:p.fam.length,...this.counts()});if(this.now()-this.lastJ>1200){this.lastJ=this.now();if(this.phase==='lobby')this.toPhones({t:'n',...this.counts()})}return p}
+  add(name,fam,bot){const no=this.nextNo++;const p={no,name,fam:fam||[],b:0,tk:tok()};if(bot)p.bot=1;this.players.set(no,p);this.byTok.set(p.tk,no);this.toStage({t:'join',no,name,fam:p.fam.length,...this.counts()});this.pokePhones();return p}
   /* ---- 진행자 ---- */
   remote(ws,m){const c=m.c;
     if(c==='next'){if(m.from&&m.from!==this.phase)return this.pokeRemote();if(this.phase==='joy')return this.draw();if(this.phase==='draw'&&this.now()<this.busyUntil)return;return this.go(NEXT[this.phase])}
@@ -59,7 +61,7 @@ export class RoomCore{
     if(c==='draw')return this.draw();
     if(c==='void'){const w=this.winners.find(w=>w.k===m.k);if(w&&!(this.pending&&this.pending.k===w.k)){w.void=1;this.save();this.toStage({t:'void',k:w.k});this.toNo(w.no,this.phoneState(w.no))}return this.pokeRemote()}
     if(c==='add'){const name=cleanName(m.name);if(name){const p=this.add(name,(m.fam||[]).map(x=>cleanName(x)).filter(Boolean).slice(0,7));this.h.put('p:'+String(p.no).padStart(4,'0'),p);this.h.touch()}return this.pokeRemote()}
-    if(c==='off'){const p=this.players.get(m.no);if(p){p.off=m.v?1:0;if(!p.bot)this.h.put('p:'+String(p.no).padStart(4,'0'),p);if(p.off)this.toNo(p.no,{t:'out'});this.toStage(this.full())}return this.pokeRemote()}
+    if(c==='off'){const p=this.players.get(m.no);if(p){p.off=m.v?1:0;if(!p.bot)this.h.put('p:'+String(p.no).padStart(4,'0'),p);if(p.off)this.toNo(p.no,{t:'out'});this.toStage(this.full());this.pokePhones()}return this.pokeRemote()}
     if(c==='set'&&(m.k in this.set)){this.set[m.k]=m.v?1:0;this.save();this.toStage({t:'set',set:this.set,top:this.set.rank?this.top(5):[]});return this.pokeRemote()}
     if(c==='bots'&&this.opt.room!=='live'){this.botGoal=Math.min(140,Math.max(0,m.n|0));this.run();return}
     if(c==='reset'&&m.ok==='초기화')return this.wipe();
