@@ -1,6 +1,6 @@
 // 본당 화면의 음악 재생과 효과음. 효과음은 그 자리에서 만들어 쓴다.
 const SR=44100;
-const LISTS={lobby:['final','soft','mid'],soft:['soft','mid'],final:['final']};
+const LISTS={lobby:['final','g1','soft','g2','mid','g3'],soft:['soft','mid'],final:['final']};
 export class Snd{
   constructor(){this.ctx=null;this.b={};this.m={};this.cur=null;this.want=null;this.off=false;this.ready=false}
   async unlock(){if(this.ctx)return this.ctx.resume();const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C({latencyHint:'interactive'});await Promise.race([this.ctx.resume(),new Promise(r=>setTimeout(r,600))]);this.out=this.ctx.createGain();this.out.gain.value=this.off?0:1;const cp=this.ctx.createDynamicsCompressor();cp.threshold.value=-10;cp.ratio.value=4;this.out.connect(cp);cp.connect(this.ctx.destination);this.ready=true;this.make().catch(e=>console.warn(e))}
