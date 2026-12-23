@@ -1,4 +1,4 @@
-import {Game} from './game.js?v=2b584efc';
+import {Game} from './game.js?v=2795937f';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const q=new URLSearchParams(location.search),ROOM=q.get('r')==='practice'?'practice':'live',KEY='bethany-wall-'+(window.BW_DEMO?'demo':ROOM);
 const LS={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(LS.get(),o)))}catch(e){}},clear(){try{const l=LS.get(),k={};if(l.lang)k.lang=l.lang;if(l.slow)k.slow=l.slow;localStorage.setItem(KEY,JSON.stringify(k))}catch(e){}}};

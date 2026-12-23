@@ -1,4 +1,4 @@
-import {drawQR} from './qr.js?v=2b584efc';import {Snd} from './snd.js?v=2b584efc';
+import {drawQR} from './qr.js?v=2795937f';import {Snd} from './snd.js?v=2795937f';
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),hs=new URLSearchParams(location.hash.slice(1));
 const ROOM=q.get('r')==='practice'?'practice':'live',DEMO=!!window.BW_DEMO,EMB=DEMO&&parent!==window,KEY=hs.get('k')||(DEMO?'demo':'');
 const now=()=>performance.now(),lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,oc=t=>1-Math.pow(1-t,3),R=Math.random,pick=a=>a[(R()*a.length)|0];
@@ -56,7 +56,7 @@ class Wall{constructor(r,done=[]){this.r=r;this.kind=KIND[r];this.im=I['w_'+this
     if(k0<.8&&!this.build){const g=c.createLinearGradient(1918,0,1948,0);g.addColorStop(0,'#666ec0');g.addColorStop(1,'#4a51a4');c.fillStyle=g;for(let r=0;r<ROWS;r++)if(this.alive[r*COLS+COLS-1])c.fillRect(1917,top+(r?CAP+r*BH:16),30,r?BH:CAP+BH-16)}
     if(this.warm>.01){const g=c.createLinearGradient(0,top,0,1080);g.addColorStop(0,`rgba(255,232,180,${.06*this.warm})`);g.addColorStop(1,`rgba(255,196,110,${.40*this.warm})`);c.fillStyle=g;c.fillRect(0,top+CAP,1920,1080-top)}
     // 벽돌 틈으로 교회 간판 글자가 비치지 않게, 간판을 가린 벽돌 뒤만 메운다
-    if(!this.build&&this.kind!=='stone'){c.fillStyle='#5a62bd';for(const i of SIGN)if(this.alive[i]){const [x,y,w,h]=cellR(i)[0];c.fillRect(x+3,top+y+3,w-6,h)}}
+    if(!this.build&&this.kind!=='stone'){c.fillStyle='#5a62bd';for(const i of SIGN)if(this.alive[i]){const [x,y,w,h]=cellR(i)[0];c.fillRect(x+3,top+y+3,w-6+(i%COLS<COLS-1&&this.alive[i+1]?6:0),h)}}
     if(this.build){const u=(now()-this.build)/1500;for(let r=ROWS-1;r>=0;r--){const k=cl(u*1.55-(ROWS-1-r)*.095),e=1-Math.pow(1-k,3);if(k<=0)continue;const y=r?CAP+r*BH:0,h=r?BH:CAP+BH;c.globalAlpha=cl(k*4);c.drawImage(this.c,0,y,1920,h,0,top+y+(1-e)*760,1920,h);if(k>=1&&!this['b'+r]){this['b'+r]=1;snd.sfx('thud',{v:this.k0,r:.8+r*.035});shake=this.k0*15}}c.globalAlpha=1;if(u>1.5)this.build=0}else c.drawImage(this.c,0,top);
     for(let n=this.fly.length-1;n>=0;n--){const f=this.fly[n];f.t+=dt;if(f.t<0){c.save();c.translate(f.x,f.y);c.drawImage(f.im,Math.max(0,f.sx),f.sy,Math.min(f.w,1920-f.sx),f.h,-f.w/2+(f.sx<0?-f.sx:0),-f.h/2,Math.min(f.w,1920-f.sx),f.h);c.restore();continue}f.vy+=2100*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.a+=f.va*dt;f.z+=f.vz*dt;if(f.y>1240){this.fly.splice(n,1);continue}c.save();c.translate(f.x,f.y);c.rotate(f.a);c.scale(f.z,f.z);if(f.s){c.translate(-(f.mx-.5)*f.w,-(f.my-.5)*f.h);c.beginPath();f.s.forEach((p,i)=>{const X=(p[0]-.5)*f.w,Y=(p[1]-.5)*f.h;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.clip()}const sx=Math.max(0,f.sx),cut=sx-f.sx,w=Math.min(f.w-cut,1920-sx);c.drawImage(f.im,sx,f.sy,w,f.h,-f.w/2+cut,-f.h/2,w,f.h);c.restore()}}
   pos(i){const [x,y,w,h]=cellR(i)[0];return wT(cl(x+w/2,40,1880),WT-CAP+y+h/2)}
