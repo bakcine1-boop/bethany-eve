@@ -1,4 +1,4 @@
-import {Game} from './game.js?v=fd84b579';
+import {Game} from './game.js?v=67ee607a';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const q=new URLSearchParams(location.search),ROOM=q.get('r')==='practice'?'practice':'live',KEY='bethany-wall-'+(window.BW_DEMO?'demo':ROOM);
 const LS={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(LS.get(),o)))}catch(e){}},clear(){try{const l=LS.get(),k={};if(l.lang)k.lang=l.lang;if(l.slow)k.slow=l.slow;localStorage.setItem(KEY,JSON.stringify(k))}catch(e){}}};
@@ -40,7 +40,7 @@ let ids=null;async function pic(){if(!me)return;try{ids=ids||await fetch('a/hous
 let want=null; // 보냈지만 아직 답을 못 받은 이름. 연결이 끊겨도 잃지 않고 다시 보낸다
 const cid=()=>{let c=LS.get().cid;if(!c){c=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,'0')).join('');LS.set({cid:c})}return c};
 function formText(){const n=$('#fams').children.length;$('#jh').innerHTML=t(editing?'et':'jt');$('#jl').innerHTML=t(editing?'famh':'js');$('#nm').placeholder=t('nph');$('#nm').setAttribute('aria-label',t('nph'));$$('#fams .in').forEach(e=>{e.placeholder=t('fph');e.setAttribute('aria-label',t('fph'))});$('#add b').textContent=t(n?'add2':'add');$('#add small').style.display=n||editing?'none':'';$('#add').style.display=n>=7?'none':'';$('#ok').textContent=t(want?'onw':editing?'save':'on');$('#ok').classList.toggle('w',!!want);$('#join').classList.toggle('f',n>0||editing);cls('ff',n>0||editing);$('#cancel').style.display=editing?'':'none'}
-function famRow(v=''){if($('#fams').children.length>=7)return;const d=document.createElement('div');d.className='fam';const i=document.createElement('input');i.className='in';i.type='text';i.maxLength=14;i.value=v;i.autocomplete='off';i.enterKeyHint='go';const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',lang==='ko'?'지우기':'Remove');b.onclick=()=>{d.remove();formText()};d.append(i,b);$('#fams').append(d);formText();return i}
+function famRow(v=''){if($('#fams').children.length>=7)return;const d=document.createElement('div');d.className='fam';const i=document.createElement('input');i.className='in';i.type='text';i.maxLength=14;i.value=v;i.autocomplete='off';i.name='house'+$('#fams').children.length;i.spellcheck=false;i.setAttribute('data-1p-ignore','');i.setAttribute('data-lpignore','true');i.setAttribute('data-bwignore','true');i.setAttribute('data-form-type','other');i.enterKeyHint='go';const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',lang==='ko'?'지우기':'Remove');b.onclick=()=>{d.remove();formText()};d.append(i,b);$('#fams').append(d);formText();return i}
 $('#add').onclick=()=>{const i=famRow();i&&i.focus()};
 // 이름이 비었으면 단추가 이름 칸을 열어 준다
 function ask(){const e=$('#nm');e.focus();e.classList.remove('ask');void e.offsetWidth;e.classList.add('ask')}

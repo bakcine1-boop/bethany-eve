@@ -1,5 +1,5 @@
 // 확인용: 행사 날 서버가 하는 일을 이 브라우저 안에서 대신한다. 규칙은 room.js 그대로 쓴다.
-import {RoomCore,N} from './room.js?v=fd84b579';
+import {RoomCore,N} from './room.js?v=67ee607a';
 const NAMES='김은혜,이사랑,박소망,최믿음,정기쁨,강평강,조온유,윤인내,장충성,임자비,Grace Kim,한마리아,오요한,서요셉,신한나,권다윗,황에스더,안디모데,송드보라,전바울,홍룻,Daniel Lee,전도윤,Joshua Choi,홍서진,김보배,이겨레,박새벽,최빛나,정이삭,강요나,조나단,Esther Yoon,임한결,오은총,서찬양,신감사,권진리,황예솔,Samuel Cho'.split(',');
 const FAM='김하준,이서윤,박은찬,최지우,정하은,강예준,조서연,윤시온,장다은,임주원,한예린,오하람,서지안,신유진,권은호,황채원,안준서,송하율'.split(',');
 export function engine(){
