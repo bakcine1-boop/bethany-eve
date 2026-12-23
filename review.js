@@ -1,4 +1,4 @@
-import {engine} from './engine.js';
+import {engine} from './engine.js?v=fd84b579';
 const E=engine();window.BW=E;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // 장면 이름과 설명
@@ -26,12 +26,15 @@ $('#me').onclick=()=>{if(E.showMine()){shown=true;paint()}};
 $('#snd').onclick=()=>E.say({c:'set',k:'sound',v:st.set.sound?0:1});
 const fs=$('#fs'),fp=$('#fp'),fr=$('#fr');
 if(document.fullscreenEnabled&&fs.requestFullscreen)$('#full').onclick=()=>fs.requestFullscreen().catch(()=>{});else $('#full').hidden=true;
-const who=w=>{$$('.tg button').forEach(b=>{const on=b.dataset.w===w;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});fp.hidden=w!=='phone';fr.hidden=w!=='remote';if(w==='remote'&&!fr.src)fr.src='remote.html#k=demo';document.body.dataset.w=w};
+const who=w=>{$$('.tg button').forEach(b=>{const on=b.dataset.w===w;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});fp.hidden=w!=='phone';fr.hidden=w!=='remote';if(w==='remote'&&!fr.src)fr.src='remote.html?v=fd84b579#k=demo';document.body.dataset.w=w};
 $$('.tg button').forEach(b=>b.onclick=()=>who(b.dataset.w));who('phone');
-// 휴대폰 미리보기는 실제 휴대폰 너비 390으로 그려서 줄인다
-const fit=()=>{const s=$('#sc'),w=s.clientWidth,h=s.clientHeight,t=s.style;if(!w)return;if(innerWidth<960){t.removeProperty('--w');t.removeProperty('--h');t.removeProperty('--k');return}const k=(w+1)/390;t.setProperty('--w','390px');t.setProperty('--h',Math.ceil((h+1)/k)+'px');t.setProperty('--k',k)};fit();addEventListener('resize',fit);
-fs.src='stage.html#k=demo';fp.src='phone.html';
-// 휴대폰이 놀이 화면이면 작은 화면에서는 설명을 접어 자리를 넓힌다. 담 설명은 때가 지나면 돌아온다
-setInterval(()=>{let v='';try{v=fp.contentDocument.body.dataset.v||''}catch(e){}if(document.body.dataset.v!==v)document.body.dataset.v=v;if(st&&document.body.dataset.p!==cur())paint()},400);
-const start=v=>{try{fs.contentWindow.__begin&&fs.contentWindow.__begin()}catch(e){}if(!v)E.say({c:'set',k:'sound',v:0});document.body.classList.remove('intro');$('#in').setAttribute('inert','');setTimeout(()=>$('#in').remove(),900);E.crowd()};
+// 나란히 둘 때 휴대폰 미리보기는 실제 휴대폰 너비 390으로 그려서 줄인다
+const narrow=matchMedia('(max-width:639px)'),fit=()=>{const s=$('#sc'),w=s.clientWidth,h=s.clientHeight,t=s.style;if(!w)return;if(narrow.matches){t.removeProperty('--w');t.removeProperty('--h');t.removeProperty('--k');return}const k=(w+1)/390;t.setProperty('--w','390px');t.setProperty('--h',Math.ceil((h+1)/k)+'px');t.setProperty('--k',k)};fit();new ResizeObserver(fit).observe($('#sc'));narrow.addEventListener&&narrow.addEventListener('change',fit);
+// 휴대폰 안에서 무엇을 하는지 보고 자리를 내준다: 게임 중이거나, 자판이 올라와 화면이 낮아졌을 때
+let pd=null;const sync=()=>{if(!pd)return;const b=pd.body,v=b.dataset.v||'',e=pd.activeElement,typing=!!e&&e.tagName==='INPUT';document.body.dataset.v=v;document.body.classList.toggle('full',(v==='play'&&!b.classList.contains('res'))||(typing&&innerHeight<520))};
+fp.addEventListener('load',()=>{try{pd=fp.contentDocument;new MutationObserver(sync).observe(pd.body,{attributes:true,attributeFilter:['data-v','class']});pd.addEventListener('focusin',sync);pd.addEventListener('focusout',()=>setTimeout(()=>{sync();const e=pd.activeElement;if(!e||e.tagName!=='INPUT')scrollTo(0,0)},280));sync()}catch(e){pd=null}});addEventListener('resize',sync);
+fs.src='stage.html?v=fd84b579#k=demo';fp.src='phone.html?v=fd84b579';
+// 담 설명은 때가 지나면 돌아온다
+setInterval(()=>{if(st&&document.body.dataset.p!==cur())paint()},400);
+const start=v=>{try{fs.contentWindow.__begin&&fs.contentWindow.__begin()}catch(e){}if(!v)E.say({c:'set',k:'sound',v:0});document.body.classList.remove('intro');$('#in').setAttribute('inert','');setTimeout(()=>$('#in').remove(),900);E.crowd();if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!narrow.matches)try{const n=pd.querySelector('#nm');fp.contentWindow.focus();n.focus({preventScroll:true})}catch(e){}};
 $('#go1').onclick=()=>start(1);$('#go0').onclick=()=>start(0);

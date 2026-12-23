@@ -1,9 +1,9 @@
-import {Game} from './game.js';
+import {Game} from './game.js?v=fd84b579';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const q=new URLSearchParams(location.search),ROOM=q.get('r')==='practice'?'practice':'live',KEY='bethany-wall-'+(window.BW_DEMO?'demo':ROOM);
 const LS={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(LS.get(),o)))}catch(e){}},clear(){try{const l=LS.get(),k={};if(l.lang)k.lang=l.lang;if(l.slow)k.slow=l.slow;localStorage.setItem(KEY,JSON.stringify(k))}catch(e){}}};
-const X={ko:{jt:'우리 집에<br><em>불</em>을 켜 주세요',js:'본당 화면의 마을에 우리 집이 생깁니다.',name:'이름',nph:'예) 김은혜',add:'함께 온 가족 적기',add2:'가족 한 명 더 적기',famh:'휴대폰이 없는 가족도 게임과 선물 추첨에 들어갑니다',fph:'가족 이름',on:'불 켜기',save:'이대로 고치기',cancel:'그만두기',fine:'이름과 기록은 본당 화면에 보입니다. 행사 사흘 뒤 모두 지워집니다.',
- hno:'{n}번 집',hnm:'{name} 님 댁',find:'본당 화면에서 우리 집을 찾아보세요',edit:'이름·가족 고치기',now:'지금 <b>{h}</b>집 <b>{p}</b>명이 모였습니다',
+const X={ko:{jt:'우리 집에<br><em>불</em>을 켜 주세요',js:'본당 화면의 마을에 우리 집이 생깁니다.',nph:'이름을 적어 주세요',et:'이름과 가족을<br>적어 주세요',onw:'불을 켜는 중',add:'함께 온 가족 적기',add2:'가족 한 명 더 적기',famh:'휴대폰이 없어도 게임과 추첨을 함께합니다',fph:'가족 이름',on:'불 켜기',save:'저장하기',cancel:'그만두기',fine:'이름과 기록은 본당 화면에 보입니다. 행사 사흘 뒤 모두 지워집니다.',
+ hno:'{n}번 집',hnm:'{name} 님 댁',find:'본당 화면에서 우리 집을 찾아보세요',edit:'이름·가족 고치기',edit1:'이름 고치기',now:'지금 <b>{h}</b>집 <b>{p}</b>명이 모였습니다',
  turn:'누가 할까요',go1:'벽돌깨기 시작',go2:'다시 도전하기',go3:'마지막 한 판 시작',goc:'마지막 담을 기다립니다',rule:'한 판에 60초, 몇 번이든 할 수 있습니다.',rec:'내 최고 기록 <b>{n}장</b>',lead:'지금 1등 <b>{name} {n}장</b>',lastl:'<b>{s}초</b> 뒤 마지막 담으로 넘어갑니다',
  unit:'장',sec:'초',top:'최고 {n}장',slow:'천천히',tip:'화면 아래를 좌우로 움직이세요',easy:'조금 쉽게 바꿔 드렸습니다',end:'끝',
  rf:'첫 기록입니다',rn:'새 기록입니다',rb:'내 최고 기록은 {n}장',r0:'다시 해 보세요',k1:'지금 <b>1등</b>입니다',k5:'지금 <b>{r}등</b>, 본당 화면에 이름이 올랐습니다',k9:'지금 <b>{r}등</b>, 1등은 {n}장입니다',ks:'다 함께 허문 벽돌 <b>{n}장</b>',wait:'기록을 올리는 중입니다',again:'한 번 더',other:'다른 가족이 하기',back:'처음으로',beat:'{name} 님이 {n}장으로<br>앞섰습니다',
@@ -12,8 +12,8 @@ const X={ko:{jt:'우리 집에<br><em>불</em>을 켜 주세요',js:'본당 화�
  bt:'오늘 가장 많이<br>허문 사람',bn:'{name} 님, {n}장',bm:'내 최고 기록 <b>{n}장</b>',bw:'별이 우리 집에 왔습니다. 축하합니다!',
  dt:'별이 집을<br>찾고 있습니다',dn:'우리 집에서는 {n}명이 들어 있습니다.',dn1:'우리 집도 들어 있습니다.',dw:'별이 {name} 님 집에<br>머물렀습니다',dnext:'다음 별을 기다려 주세요.',wt:'별이 우리 집에 머물렀습니다',wn:'{name}<small>님</small>',won:'{name} 님',ws:'앞으로 나와<br>이 화면을 보여 주세요',
  ft:'임마누엘',fb:'하나님이 우리와<br>함께 계시다',fc:'마태복음 1:23',fd:'이제 휴대폰을 잠시 내려놓아 주세요',net:'다시 연결하는 중',room:'연습 방',rot:'휴대폰을 세로로<br>세워 주세요',full:'자리가 모두 찼습니다. 안내 위원에게 말씀해 주세요.',gone:'이름을 다시 적어 주세요'},
-en:{jt:'<em>Light up</em><br>our house',js:'Your house appears on the big screen.',name:'Your name',nph:'e.g. Grace Kim',add:'Add family with you',add2:'Add one more',famh:'They can play too, and join the gift drawing',fph:'Family member',on:'Turn on the light',save:'Save',cancel:'Cancel',fine:'Names and scores appear on the big screen and are deleted three days after the event.',
- hno:'House {n}',hnm:'{name}',find:'Find your house on the big screen',edit:'Edit names',now:'<b>{h}</b> houses, <b>{p}</b> people so far',
+en:{jt:'<em>Light up</em><br>our house',js:'Your house appears on the big screen.',nph:'Your name',et:'Your name<br>and family',onw:'Turning on the light',add:'Add family with you',add2:'Add one more',famh:'They can play too, and join the gift drawing',fph:'Family member',on:'Turn on the light',save:'Save',cancel:'Cancel',fine:'Names and scores appear on the big screen and are deleted three days after the event.',
+ hno:'House {n}',hnm:'{name}',find:'Find your house on the big screen',edit:'Edit names',edit1:'Edit my name',now:'<b>{h}</b> houses, <b>{p}</b> people so far',
  turn:'Who is playing?',go1:'Start',go2:'Play again',go3:'Start the last round',goc:'Waiting for the last wall',rule:'60 seconds a round, as many rounds as you like.',rec:'My best <b>{n}</b>',lead:'First place <b>{name} {n}</b>',lastl:'Last wall in <b>{s}</b> seconds',
  unit:'',sec:'s',top:'Best {n}',slow:'Slower',tip:'Slide left and right down here',easy:'Made it a little easier for you',end:'Time',
  rf:'Your first score',rn:'New personal best',rb:'Your best is {n}',r0:'Give it another try',k1:'You are in <b>first place</b>',k5:'<b>No. {r}</b> right now, up on the big screen',k9:'<b>No. {r}</b> right now, first place has {n}',ks:'<b>{n}</b> bricks broken together',wait:'Sending your score',again:'Play again',other:'Someone else’s turn',back:'Back',beat:'{name} just took the lead<br>with {n}',
@@ -24,27 +24,33 @@ en:{jt:'<em>Light up</em><br>our house',js:'Your house appears on the big screen
  ft:'Emmanuel',fb:'God is with us',fc:'Matthew 1:23',fd:'Please put your phone down for now',net:'Reconnecting',room:'Practice room',rot:'Please hold your<br>phone upright',full:'The room is full. Please ask an usher.',gone:'Please enter your name again'}};
 let lang=LS.get().lang||((navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),num=n=>Number(n||0).toLocaleString('en-US');
-const t=(k,o)=>(X[lang][k]??X.ko[k]??'').replace(/\{(\w+)\}/g,(_,a)=>o&&o[a]!=null?esc(o[a]):'');
+const t=(k,o)=>(X[lang][k]??X.ko[k]??'').replace(/<br>/g,' <br>').replace(/\{(\w+)\}/g,(_,a)=>o&&o[a]!=null?esc(o[a]):'');
 let me=null,ph={p:'lobby',homes:0,persons:0,tot:0},endAt=0,view='',editing=false,g=null,holding=false,drawn=null;
 let run=null,pend=0,out=null,res=null,pick=0,walls=0,bestAt=0; // 한 판, 아직 안 보낸 벽돌, 답을 기다리는 기록, 결과 화면, 누가 하는지
 const who=()=>me?[me.name,...me.fam]:[],best=i=>me&&me.s&&me.s[i]||0,left=()=>ph.p==='lobby'&&endAt?Math.max(0,endAt-Date.now()):0,closing=()=>ph.p==='lobby'&&endAt>0;
 /* ---- 글자 ---- */
-function texts(){document.documentElement.lang=lang;$$('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));$('#nm').placeholder=t('nph');$$('#fams .in').forEach(e=>e.placeholder=t('fph'));$('#add b').textContent=t($('#fams').children.length?'add2':'add');$$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));$('#net').textContent=t('net');$('#prac').textContent=t('room');if(editing)$('#ok').textContent=t('save');if(me)render()}
+function texts(){document.documentElement.lang=lang;$$('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));formText();$$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));$('#net').textContent=t('net');$('#prac').textContent=t('room');if(me)render()}
 $$('#lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;LS.set({lang});texts()});
 if(ROOM==='practice')$('#prac').style.display='block';
 /* ---- 화면 바꾸기 ---- */
 function show(v){if(view!==v){view=v;document.body.dataset.v=v;document.body.classList.toggle('fix',['play','push','win','fin'].includes(v));if(v!=='play'&&g)g.stop();if(v!=='push')stopWall();scrollTo(0,0)}}
 const cls=(n,on)=>document.body.classList.toggle(n,!!on);
 let ids=null;async function pic(){if(!me)return;try{ids=ids||await fetch('a/houses.json').then(r=>r.json()).then(j=>j.houses.map(h=>h[0]));const s=`a/h/${ids[(me.no-1)%ids.length]}.webp`;const e=$('#on');if(!e.src.endsWith(s)){const i=new Image();i.src=s;await i.decode().catch(()=>{});e.src=s}requestAnimationFrame(()=>cls('lit',1))}catch(e){}}
-/* ---- 이름 적기 ---- */
-function famRow(v=''){if($('#fams').children.length>=7)return;const d=document.createElement('div');d.className='fam';const i=document.createElement('input');i.className='in';i.maxLength=14;i.placeholder=t('fph');i.value=v;i.setAttribute('aria-label',t('fph'));i.enterKeyHint='done';const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',lang==='ko'?'지우기':'Remove');b.onclick=()=>{d.remove();$('#add').style.display='';texts()};d.append(i,b);$('#fams').append(d);$('#add').style.display=$('#fams').children.length>=7?'none':'';$('#add b').textContent=t('add2');return i}
+/* ---- 이름 적기: 이름 칸 하나, 단추 하나 ---- */
+let want=null; // 보냈지만 아직 답을 못 받은 이름. 연결이 끊겨도 잃지 않고 다시 보낸다
+const cid=()=>{let c=LS.get().cid;if(!c){c=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,'0')).join('');LS.set({cid:c})}return c};
+function formText(){const n=$('#fams').children.length;$('#jh').innerHTML=t(editing?'et':'jt');$('#jl').innerHTML=t(editing?'famh':'js');$('#nm').placeholder=t('nph');$('#nm').setAttribute('aria-label',t('nph'));$$('#fams .in').forEach(e=>{e.placeholder=t('fph');e.setAttribute('aria-label',t('fph'))});$('#add b').textContent=t(n?'add2':'add');$('#add small').style.display=n||editing?'none':'';$('#add').style.display=n>=7?'none':'';$('#ok').textContent=t(want?'onw':editing?'save':'on');$('#ok').classList.toggle('w',!!want);$('#join').classList.toggle('f',n>0||editing);cls('ff',n>0||editing);$('#cancel').style.display=editing?'':'none'}
+function famRow(v=''){if($('#fams').children.length>=7)return;const d=document.createElement('div');d.className='fam';const i=document.createElement('input');i.className='in';i.type='text';i.maxLength=14;i.value=v;i.autocomplete='off';i.enterKeyHint='go';const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',lang==='ko'?'지우기':'Remove');b.onclick=()=>{d.remove();formText()};d.append(i,b);$('#fams').append(d);formText();return i}
 $('#add').onclick=()=>{const i=famRow();i&&i.focus()};
-const okState=()=>{$('#ok').disabled=!$('#nm').value.trim()};$('#nm').oninput=okState;$('#nm').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur()}};
-$('#join').onsubmit=e=>{e.preventDefault();const name=$('#nm').value.trim();if(!name)return;document.activeElement&&document.activeElement.blur();const fam=$$('#fams .in').map(i=>i.value.trim()).filter(Boolean);$('#ok').disabled=true;send({t:'j',name,fam,lang});awake();setTimeout(okState,2500)};
-function joinForm(edit){editing=!!edit;$('#nm').value=me?me.name:'';$('#fams').innerHTML='';if(me)me.fam.forEach(famRow);$('#cancel').style.display=edit?'':'none';okState();const l=lang;document.documentElement.lang=l;$$('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));$('#add b').textContent=t($('#fams').children.length?'add2':'add');$('#ok').textContent=t(edit?'save':'on');show('join')}
-$('#edt').onclick=()=>joinForm(true);$('#cancel').onclick=()=>{editing=false;render()};
+// 이름이 비었으면 단추가 이름 칸을 열어 준다
+function ask(){const e=$('#nm');e.focus();e.classList.remove('ask');void e.offsetWidth;e.classList.add('ask')}
+$('#ok').onclick=e=>{if(!$('#nm').value.trim()){e.preventDefault();ask()}};
+$('#join').onsubmit=e=>{e.preventDefault();const name=$('#nm').value.trim();if(!name)return ask();if(document.activeElement)document.activeElement.blur();want={t:'j',name,fam:$$('#fams .in').map(i=>i.value.trim()).filter(Boolean),lang,c:cid(),at:Date.now()};formText();if(!send(want)){tries=0;connect()}awake()};
+setInterval(()=>{if(want&&Date.now()-want.at>3500){want.at=Date.now();if(!send(want))connect()}},500);
+function joinForm(edit){const keep=!edit&&!editing&&view==='join';editing=!!edit;if(!keep){$('#nm').value=me?me.name:'';$('#fams').innerHTML='';if(me)me.fam.forEach(famRow)}formText();show('join')}
+$('#edt').onclick=()=>joinForm(true);$('#hadd').onclick=()=>{joinForm(true);const i=famRow();i&&i.focus()};$('#cancel').onclick=()=>{editing=false;want=null;render()};
 /* ---- 우리 집 ---- */
-function home(){show('home');const w=who();if(pick>=w.length)pick=0;$('#hno').innerHTML=t('hno',{n:me.no});$('#hnm').innerHTML=t('hnm',{name:me.name});
+function home(){show('home');const w=who();if(pick>=w.length)pick=0;$('#hno').innerHTML=t('hno',{n:me.no});$('#hnm').innerHTML=t('hnm',{name:me.name});$('#hadd').style.display=w.length>1?'none':'';$('#edt').textContent=t(w.length>1?'edit':'edit1');
   $('#turn').style.display=w.length>1?'':'none';$('#chips').innerHTML=w.length>1?w.map((n,i)=>`<button data-i="${i}" class="${i===pick?'on':''}" aria-pressed="${i===pick}">${esc(n)}${best(i)?`<b>${best(i)}</b>`:''}</button>`).join(''):'';homeNow()}
 function homeNow(){if(view!=='home')return;const c=closing(),l=left(),late=c&&l<9000,b=best(pick);$('#go').disabled=late;$('#go').textContent=t(late?'goc':c?'go3':b?'go2':'go1');
   $('#rec').innerHTML=c?`<span>${t('lastl',{s:Math.ceil(l/1000)})}</span>`:(b?`<span>${t('rec',{n:b})}</span>`:`<span>${t('rule')}</span>`)+(ph.lead?`<span>${t('lead',{name:ph.lead[0],n:ph.lead[1]})}</span>`:'');
@@ -84,7 +90,7 @@ const P=$('#push');P.addEventListener('touchstart',e=>hold(true,e),{passive:fals
 const look=()=>`<p class="eye">${$('#home .eye svg').outerHTML}<span>${t('look')}</span></p>`;
 function msg(h,b,o={}){show('msg');cls('dim',o.dim);cls('star',o.star);$('#mt').innerHTML=h;$('#mb').innerHTML=b}
 const big=(l,n)=>`<p class="lead">${l}</p><p class="big">${num(n)}<small>${t('unit')}</small></p>`,mineTop=()=>Math.max(0,...(me.s||[0]));
-function render(){if(!me)return joinForm(false);if(editing)return;const p=ph.p,w=who();
+function render(){if(!me)return view==='join'?0:joinForm(false);if(editing)return;const p=ph.p,w=who();
   if(p!=='lobby'){if(run)finish(true);res=null;cls('res',0)}cls('dim',0);cls('star',0);if(p!=='push'&&holding){holding=false;P.classList.remove('on')}
   if(p==='lobby'){if(run||res)return;return home()}
   if(p==='push'){show('push');holding=false;P.classList.remove('on');$('#pwt').innerHTML=t('p0');$('#pc').innerHTML='';wall();return}
@@ -106,8 +112,8 @@ function retry(){clearTimeout(rt);if(tries>0||view!=='load')$('#net').style.disp
 setInterval(()=>{if(ws&&ws.readyState===1){if(Date.now()-last>32000)return ws.close();ws.send('ping')}},12000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){awake();if(!ws||ws.readyState>1){tries=0;connect()}else{ws.send('ping');const l=last;setTimeout(()=>{if(last===l&&ws)ws.close()},2500)}}else if(holding)hold(false)});addEventListener('online',()=>{tries=0;connect()});addEventListener('pageshow',e=>{if(e.persisted)connect()});
 function on(m){const k=m.t;if(m.homes!=null)ph.homes=m.homes;if(m.persons!=null)ph.persons=m.persons;
-  if(k==='hi'){if(LS.get().tk)LS.clear();me=null;run=res=out=null;cls('res',0);cls('lit',0);ph.p=m.p;return joinForm(false)}
-  if(k==='me'){const first=!me||me.no!==m.no;me={no:m.no,name:m.name,fam:m.fam||[],s:m.s||[]};LS.set({tk:m.tk});editing=false;pic();if(first)pick=0;return}
+  if(k==='hi'){if(LS.get().tk)LS.clear();me=null;run=res=out=null;cls('res',0);cls('lit',0);ph.p=m.p;joinForm(false);if(want)send(want);return}
+  if(k==='me'){const first=!me||me.no!==m.no;me={no:m.no,name:m.name,fam:m.fam||[],s:m.s||[]};LS.set({tk:m.tk});if(want||!editing){want=null;editing=false}formText();pic();if(first)pick=0;return}
   if(k==='ph'){const old=ph.p;ph=m;if(m.s&&me)me.s=m.s;endAt=m.left?Date.now()+m.left:0;drawn=m.p==='draw'&&m.w?m.w:null;if(editing&&m.p!=='lobby')editing=false;if(old!==m.p&&m.p==='lobby'){run=res=null;cls('res',0)}if(old!==m.p&&m.p==='best'){bestAt=Date.now()+3600;setTimeout(()=>{if(ph.p==='best')render()},3700)}if(run&&run.on&&closing())run.end=Math.min(run.end,endAt-1200);return render()}
   if(k==='n'){ph.lead=m.lead;return homeNow()}
   if(k==='r'){if(out&&out.id===m.id)out=null;if(me&&me.s)me.s[m.i]=Math.max(me.s[m.i]||0,m.best);if(m.lead)ph.lead=m.lead;if(res&&res.id===m.id){res.r=m;if(res.shown)rank()}return}
@@ -116,5 +122,5 @@ function on(m){const k=m.t;if(m.homes!=null)ph.homes=m.homes;if(m.persons!=null)
   if(k==='dr'){ph.p='draw';endAt=0;drawn=null;delete ph.w;if(!me||ph.won)return;return render()}
   if(k==='dw'){ph.p='draw';drawn={no:m.no,name:m.name};if(m.you){ph.won={name:m.name,k:m.k};buzz([80,60,80,60,240])}return render()}
   if(k==='reset'||k==='out'){LS.clear();me=null;run=res=out=null;cls('res',0);cls('lit',0);drawn=null;if(k==='out'){joinForm(false);toast(t('gone'),2600)}return}
-  if(k==='er'){okState();if(m.c==='full')toast(t('full'),4000);return}}
+  if(k==='er'){want=null;formText();if(m.c==='full')toast(t('full'),4000);else ask();return}}
 texts();connect();

@@ -1,5 +1,5 @@
 // 확인용: 행사 날 서버가 하는 일을 이 브라우저 안에서 대신한다. 규칙은 room.js 그대로 쓴다.
-import {RoomCore,N} from './room.js';
+import {RoomCore,N} from './room.js?v=fd84b579';
 const NAMES='김은혜,이사랑,박소망,최믿음,정기쁨,강평강,조온유,윤인내,장충성,임자비,Grace Kim,한마리아,오요한,서요셉,신한나,권다윗,황에스더,안디모데,송드보라,전바울,홍룻,Daniel Lee,전도윤,Joshua Choi,홍서진,김보배,이겨레,박새벽,최빛나,정이삭,강요나,조나단,Esther Yoon,임한결,오은총,서찬양,신감사,권진리,황예솔,Samuel Cho'.split(',');
 const FAM='김하준,이서윤,박은찬,최지우,정하은,강예준,조서연,윤시온,장다은,임주원,한예린,오하람,서지안,신유진,권은호,황채원,안준서,송하율'.split(',');
 export function engine(){
@@ -16,7 +16,8 @@ export function engine(){
     crowd(){clearTimeout(jt);n=0;const go=()=>{if(n>=NAMES.length)return;const f=[0,0,1,0,2,0,1,0][n%8];core.add(NAMES[n],Array.from({length:f},(_,k)=>FAM[(n*5+k*7)%FAM.length]),1);n++;core.run();core.pokeRemote();jt=setTimeout(go,n<18?190+Math.random()*200:700+Math.random()*900)};go()},
     async again(){clearTimeout(jt);await core.wipe();E.crowd()},
     // 장면을 건너뛰었을 때 시상할 기록이 하나도 없지 않도록 가상 성도의 기록을 채운다
-    seed(){if(core.board(1).length)return;while(n<24){const f=[0,0,1,0,2,0,1,0][n%8];core.add(NAMES[n],Array.from({length:f},(_,k)=>FAM[(n*5+k*7)%FAM.length]),1);n++}for(const p of core.players.values())if(p.bot&&Math.random()<.8)core.finish(p,0,34+Math.floor(Math.pow(Math.random(),1.6)*52))},
+    seed(){if(!core.board(1).length){while(n<24){const f=[0,0,1,0,2,0,1,0][n%8];core.add(NAMES[n],Array.from({length:f},(_,k)=>FAM[(n*5+k*7)%FAM.length]),1);n++}for(const p of core.players.values())if(p.bot&&Math.random()<.8)core.finish(p,0,34+Math.floor(Math.pow(Math.random(),1.6)*52))}
+      core.total=Math.max(core.total,core.board().reduce((s,x)=>s+x[2],0))},
     // 담이 거의 다 낮아진 때로 옮긴다
     soon(){if(core.phase!=='lobby'||core.closeAt)core.go('lobby');core.hold=0;core.raise();const w=core.wall,k=Math.floor(N*.72);if(!w)return;if(w.done.length<k)w.done=w.order.slice(0,k);core.rate=Math.max(core.rate,22);core.lastH=core.now();core.credit=60;core.toStage(core.full());core.run()},
     mine(){return [...core.players.values()].find(p=>!p.bot&&!p.off)||null},

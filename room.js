@@ -72,11 +72,12 @@ export class RoomCore{
   /* ---- 휴대폰 ---- */
   phone(ws,a,m){const t=m.t,now=this.now();
     if(t==='j'){const name=cleanName(m.name);if(!name)return this.h.send(ws,'{"t":"er","c":"name"}');const fam=(Array.isArray(m.fam)?m.fam:[]).map(x=>cleanName(x)).filter(Boolean).slice(0,7);
-      let p=a.no&&this.players.get(a.no);
+      let p=a.no&&this.players.get(a.no);const cid=typeof m.c==='string'&&/^[0-9a-f]{12,32}$/.test(m.c)?m.c:'';
+      if(!p&&cid)p=[...this.players.values()].find(q=>q.cid===cid); // 답을 못 받고 다시 보낸 같은 휴대폰
       if(p){// 이름을 고쳐도 기록은 따라간다
         if(p.s){const o=this.names(p),nw=[name,...fam],s={};nw.forEach((x,i)=>{if(p.s[x])s[x]=p.s[x];else if(o[i]&&!nw.includes(o[i])&&p.s[o[i]])s[x]=p.s[o[i]]});p.s=s}
         p.name=name;p.fam=fam;if(p.off){p.off=0;this.toStage({t:'join',no:p.no,name,fam:fam.length,...this.counts()})}else this.toStage({t:'ren',no:p.no,name,fam:fam.length,top:this.board(5),...this.counts()});this.pokePhones()}
-      else{if(this.players.size>=MAXP)return this.h.send(ws,'{"t":"er","c":"full"}');p=this.add(name,fam)}
+      else{if(this.players.size>=MAXP)return this.h.send(ws,'{"t":"er","c":"full"}');p=this.add(name,fam);p.cid=cid}
       p.lang=m.lang==='en'?'en':'ko';this.keep(p);this.bind(ws,p);this.pokeRemote();this.h.touch();return}
     const p=a.no&&this.players.get(a.no);if(!p||p.off)return;
     if(t==='b'){if(this.phase!=='lobby')return;p._run={i:Math.max(0,Math.min(7,m.i|0)),at:now,n:0,h:0};this.raise();this.pokeRemote();return this.run()}

@@ -1,4 +1,4 @@
-import {drawQR} from './qr.js';import {Snd} from './snd.js';
+import {drawQR} from './qr.js?v=fd84b579';import {Snd} from './snd.js?v=fd84b579';
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),hs=new URLSearchParams(location.hash.slice(1));
 const ROOM=q.get('r')==='practice'?'practice':'live',DEMO=!!window.BW_DEMO,EMB=DEMO&&parent!==window,KEY=hs.get('k')||(DEMO?'demo':'');
 const now=()=>performance.now(),lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,oc=t=>1-Math.pow(1-t,3),R=Math.random,pick=a=>a[(R()*a.length)|0];
